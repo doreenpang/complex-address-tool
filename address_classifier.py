@@ -24,6 +24,11 @@ def infer_building_type(line1: str, line2: str, city: str) -> str:
     - "single_family" (likely detached/semi-detached home)
     - "business" (general commercial/retail/office)
     - "hotel" (hotel/motel/inn)
+    - "university" (university/college campus)
+    - "resort" (resorts, theme/hospitality complexes)
+    - "disney" (explicit Disney locations / theme parks)
+    - "military_base" (bases, forts, camps)
+    - "mobile_home_park" (trailer / mobile home / RV parks)
     - "unknown" when we really can’t tell
     """
 
@@ -38,6 +43,63 @@ def infer_building_type(line1: str, line2: str, city: str) -> str:
                 return "apartment"
         elif token in full:
             return "apartment"
+
+    # University / campus signals
+    uni_tokens = [
+        " university",
+        "university of ",
+        " college",
+        " college ",
+        "campus",
+        "residence hall",
+        "dorm",
+        "hall",
+    ]
+    if any(tok in full for tok in uni_tokens) or "univ" in full:
+        return "university"
+
+    # Military base signals
+    military_tokens = [
+        " air force base",
+        "afb",
+        "fort ",
+        "camp ",
+        "naval base",
+        "marine corps",
+        "army base",
+        "joint base",
+        "usaf ",
+    ]
+    if any(tok in full for tok in military_tokens):
+        return "military_base"
+
+    # Mobile home / RV park
+    mhp_tokens = [
+        "trailer park",
+        "mobile home park",
+        "mhp",
+        "rv park",
+        "manufactured home",
+    ]
+    if any(tok in full for tok in mhp_tokens):
+        return "mobile_home_park"
+
+    # Disney / theme-park-ish
+    disney_tokens = [
+        "disney",
+        "wdw",
+        "walt disney",
+        "magic kingdom",
+        "epcot",
+        "animal kingdom",
+    ]
+    if any(tok in full for tok in disney_tokens):
+        return "disney"
+
+    # Resort / destination-style properties (keep after disney so those win first)
+    resort_tokens = ["resort", "spa", "casino", "golf", "villa", "timeshare"]
+    if any(tok in full for tok in resort_tokens):
+        return "resort"
 
     # Commercial / business signals
     business_tokens = [
@@ -66,7 +128,7 @@ def infer_building_type(line1: str, line2: str, city: str) -> str:
         return "business"
 
     # Hotel-like signals
-    hotel_tokens = ["hotel", "motel", "inn", "resort", "suites"]
+    hotel_tokens = ["hotel", "motel", "inn", "suites"]
     if any(tok in full for tok in hotel_tokens):
         return "hotel"
 

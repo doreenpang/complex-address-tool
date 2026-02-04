@@ -1,18 +1,20 @@
-venv/
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.DS_Store
-.env
-.env.*
-*.sqlite3
-*.db
-*.db-journal
-*.sqlite
-*.sqlite3
-*.csv
-*.xlsx
-*.xlsm
-*.xlsb
-*.xls
+# Python                                                                                                                                                                                                                    
+__pycache__/                                                                                                                                                                                                                
+*.py[cod]                                                                                                                                                                                                                   
+*.pyo                                                                                                                                                                                                                       
+*.pyd                                                                                                                                                                                                                       
+*.log                                                                                                                                                                                                                       
+                                                                                                                                                                                                                            
+# Virtualenv                                                                                                                                                                                                                
+venv/                                                                                                                                                                                                                       
+.env/                                                                                                                                                                                                                       
+*.env                                                                                                                                                                                                                       
+                                                                                                                                                                                                                            
+# Mac OS                                                                                                                                                                                                                    
+.DS_Store                                                                                                                                                                                                                   
+                                                                                                                                                                                                                            
+# Data artifacts (keep PII / raw data out of Git)                                                                                                                                                                           
+*.csv                                                                                                                                                                                                                       
+*.parquet                                                                                                                                                                                                                   
+*.xlsx                                                                                                                                                                                                                      
+*.sqlite3                                                                                                                                                                                                                   
